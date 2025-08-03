@@ -73,6 +73,22 @@ outputs = model(**inputs)
 probs = outputs.logits_per_image.softmax(dim=-1)
 ```
 
+## Pipeline example
+
+The AIMv2 model can also be used directly with the `pipeline` API for simple image classification. This loads the processor and model under the hood and returns the predicted class for an input image.
+
+```python
+from transformers import pipeline
+
+classifier = pipeline("image-classification", model="apple/aimv2-large-patch14-native")
+result = classifier("http://images.cocodataset.org/val2017/000000039769.jpg")
+print(result)
+```
+
+The pipeline will download the model weights and handle all preprocessing. See the [pipeline documentation](https://huggingface.co/docs/transformers/main_classes/pipelines) for more details.
+
+
+
 ## Aimv2Config
 
 [[autodoc]] Aimv2Config
